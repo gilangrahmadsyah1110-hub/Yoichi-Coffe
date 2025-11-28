@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>YOICHI COFFEE</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, Arial;
+      line-height: 1.5;
+      color: #222;
+      background: #f7f7fb;
+      padding: 20px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      background:black;
+      padding:12px 16px;
+      border-radius:12px;
+      margin-bottom:20px;
+    }
+    .brand { font-weight:700; font-size:18px; color:white; }
+    .nav-links { display:flex; gap:12px; }
+    .nav-links a {
+      text-decoration:none;
+      color:white;
+      padding:6px 10px;
+      border-radius:8px;
+    }
+    .nav-links a:hover { background:#333; }
+
+    /* HERO */
+    .hero {
+      background: black;
+      padding: 28px;
+      border-radius:12px;
+      margin-bottom:18px;
+      color:white;
+    }
+    .hero h1 { font-size:34px; margin-bottom:8px; }
+
+    .grid {
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+    }
+    @media(min-width:800px){
+      .grid { grid-template-columns: 1fr 360px; }
+    }
+
+    .card {
+      background:white;
+      padding:16px;
+      border-radius:10px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+    }
+
+    label { display:block; margin-bottom:6px; font-size:14px; }
+    select, input[type="text"], textarea {
+      width:100%; padding:10px 12px;
+      border:1px solid #ccc; border-radius:8px;
+      margin-bottom:10px;
+    }
+
+    button {
+      padding:10px 14px;
+      border-radius:10px;
+      border:0;
+      cursor:pointer;
+      background: royalblue;
+      color:white;
+      font-weight:600;
+      width: 100%;
+    }
+
+    footer {
+      margin-top:20px;
+      text-align:center;
+      padding:12px;
+      background:white;
+      border-radius:10px;
+      color:#555;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="brand">Menu :</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#order">Order</a>
+    </div>
+  </nav>
+
+  <section id="home" class="hero">
+    <h1>YOICHI COFFEE!</h1>
+    <p>Selamat datang di Yoichi Coffee. Yuk cobain minuman best seller kami!</p>
+  </section>
+
+  <div class="grid">
+    <div>
+      <section id="about" class="card">
+        <h2>Tentang Kami</h2>
+        <p>
+          Yoichi Coffee lahir dari kecintaan pada aroma dan kehangatan kopi. Terinspirasi dari sejarah kopi 
+          yang berawal di Ethiopia, Yoichi Coffee berdiri dengan visi menghadirkan rasa yang jujur, sederhana, 
+          dan berkualitas. Sejak 2025, setiap cangkir disajikan dengan ketelitian dan kebanggaan.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Opsi Minuman</h2>
+        <label for="pilihan">Pilih Minuman:</label>
+        <select id="pilihan">
+          <option value="">-- silahkan dipilih --</option>
+          <option value="Ice Americano">Ice Americano</option>
+          <option value="Teh Hijau">Teh Hijau</option>
+          <option value="Ice Milky">Ice Milky</option>
+          <option value="Matcha Latte">Matcha Latte</option>
+          <option value="Ice Choco Latte">Ice Choco Latte</option>
+        </select>
+        <button id="btnTampil">Tampilkan Pilihan</button>
+        <p id="hasil"></p>
+      </section>
+    </div>
+
+    <aside>
+      <section id="order" class="card">
+        <h3>Form Pemesanan</h3>
+
+        <label>Atas Nama</label>
+        <input id="nama" type="text" placeholder="Masukkan nama kamu" />
+
+        <label>Pesan (opsional)</label>
+        <textarea id="pesan" rows="4" placeholder="Contoh: tambah gula"></textarea>
+
+        <label>Ukuran</label>
+        <select id="ukuran">
+          <option value="">-- pilih ukuran --</option>
+          <option value="Small">Small</option>
+          <option value="Medium">Medium</option>
+          <option value="Large">Large</option>
+        </select>
+
+        <button id="btnOrder">Kirim Pesanan</button>
+        <div id="orderStatus" style="margin-top:10px;"></div>
+      </section>
+    </aside>
+  </div>
+
+  <footer>© 2025 — YOICHI STORE</footer>
+
+  <script>
+    document.getElementById("btnTampil").onclick = () => {
+      const val = document.getElementById("pilihan").value;
+      document.getElementById("hasil").textContent =
+        val ? "Kamu memilih: " + val : "Belum memilih.";
+    };
+
+    document.getElementById("btnOrder").onclick = () => {
+      const nama = document.getElementById("nama").value.trim();
+      const ukuran = document.getElementById("ukuran").value;
+      const pesan = document.getElementById("pesan").value.trim();
+      const status = document.getElementById("orderStatus");
+
+      if (!nama) return status.textContent = "Isi nama dulu ya.";
+      if (!ukuran) return status.textContent = "Pilih ukuran minuman.";
+
+      status.textContent =
+        `Pesanan terkirim: ${nama} — ${ukuran}${pesan ? " ("+pesan+")":""}`;
+    };
+  </script>
+
+</body>
+</html>
